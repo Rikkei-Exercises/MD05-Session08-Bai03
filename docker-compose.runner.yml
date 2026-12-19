@@ -9,6 +9,13 @@ services:
       RUNNER_NAME: quickbite-restaurant-runner
       LABELS: quickbite-runner,restaurant-service
       RUNNER_WORKDIR: /tmp/runner/work
+      DOCKER_HOST: unix:///var/run/docker.sock
+      RUN_AS_ROOT: ${RUN_AS_ROOT:-true}
+    # Neu chuyen sang non-root (RUN_AS_ROOT=false), bo comment block duoi
+    # va dat DOCKER_GID trong .env bang GID cua nhom docker tren may host:
+    #   getent group docker | cut -d: -f3
+    # group_add:
+    #   - "${DOCKER_GID}"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - runner_work:/tmp/runner/work

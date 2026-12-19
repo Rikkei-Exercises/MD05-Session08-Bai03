@@ -25,3 +25,9 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew bootJar
+
+      - name: Check Docker daemon
+        run: docker info
+
+      - name: Build Docker Image
+        run: docker build -t quickbite-restaurant-service:latest .
